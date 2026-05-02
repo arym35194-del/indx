@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق مناسبات | المنصة الإعلانية الشاملة</title>
+    <!-- استيراد خط كايرو -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-purple: #7b2cbf;
+            --light-purple: #9d4edd;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --text-gray: #b0b0b0;
+            --gold: #ffb703;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--dark-bg); color: white; }
+
+        /* الهيدر المحسن */
+        header {
+            background: linear-gradient(180deg, #1a0a2e 0%, var(--dark-bg) 100%);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--main-purple);
+        }
+        .logo { font-size: 40px; font-weight: 900; color: var(--light-purple); text-shadow: 0 0 20px rgba(157, 78, 221, 0.5); }
+
+        /* شريط البحث المطور (فلترة المدينة والميزانية) */
+        .filter-bar {
+            background: var(--card-bg);
+            padding: 20px;
+            margin: -35px auto 30px;
+            max-width: 1000px;
+            border-radius: 20px;
+            border: 1px solid var(--main-purple);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+        }
+        .filter-group { flex: 1; min-width: 200px; }
+        .filter-group label { display: block; font-size: 12px; color: var(--light-purple); margin-bottom: 5px; }
+        select {
+            width: 100%; background: #252525; color: white; border: 1px solid #444;
+            padding: 10px; border-radius: 10px; outline: none;
+        }
+
+        /* التصنيفات */
+        .categories-nav {
+            display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap;
+        }
+        .cat-btn {
+            background: var(--glass-bg); border: 1px solid #333; padding: 8px 20px;
+            border-radius: 50px; color: white; cursor: pointer; transition: 0.3s;
+        }
+        .cat-btn.active { background: var(--main-purple); border-color: var(--light-purple); }
+
+        /* الكروت المطورة */
+        .container {
+            max-width: 1200px; margin: 0 auto; padding: 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px;
+        }
+        .service-card {
+            background: var(--card-bg); border-radius: 25px; overflow: hidden;
+            border: 1px solid #222; position: relative;
+        }
+
+        /* زر الحفظ (المفضلة) */
+        .save-btn {
+            position: absolute; top: 15px; left: 15px;
+            background: rgba(0,0,0,0.5); border: none; color: white;
+            padding: 8px; border-radius: 50%; cursor: pointer; z-index: 10;
+        }
+
+        .price-tag {
+            background: var(--gold); color: black; font-weight: bold;
+            padding: 2px 12px; border-radius: 5px; font-size: 12px;
+        }
+
+        /* الوسائط (فيديو وصور) */
+        .media-scroller {
+            display: flex; gap: 10px; overflow-x: auto; padding: 15px;
+            scrollbar-width: none;
+        }
+        .media-item {
+            min-width: 100px; height: 100px; background: #333; border-radius: 12px;
+            object-fit: cover; border: 1px solid #444;
+        }
+
+        /* أزرار التواصل المتعددة */
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 15px 15px;
+        }
+        .social-btn {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 10px; border-radius: 12px; text-decoration: none; font-size: 13px; font-weight: bold;
+        }
+        .wa { background: #25d366; color: white; }
+        .inst { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); color: white; }
+        .tk { background: #000; border: 1px solid #fff; color: white; }
+        .call { background: var(--main-purple); color: white; }
+
+        /* التقييمات */
+        .reviews-section {
+            border-top: 1px solid #222; padding: 15px; background: rgba(0,0,0,0.2);
+        }
+        .star { color: var(--gold); font-size: 14px; }
+        .review-text { font-size: 12px; color: var(--text-gray); margin-top: 5px; }
+
+        /* لوحة تحكم التاجر والإحصائيات */
+        .dashboard-preview {
+            background: linear-gradient(135deg, #1a0a2e 0%, #000 100%);
+            max-width: 1000px; margin: 40px auto; border-radius: 30px;
+            padding: 30px; border: 1px dashed var(--main-purple);
+        }
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px; margin-top: 20px;
+        }
+        .stat-card {
+            background: var(--glass-bg); padding: 20px; border-radius: 20px; text-align: center;
+        }
+        .stat-num { font-size: 32px; font-weight: 900; color: var(--light-purple); display: block; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">مـنـاسـبـات</div>
+    <p class="tagline">بوابتك لكل ما تحتاجه مناسبتك في مكان واحد</p>
+</header>
+
+<!-- الفلترة المتقدمة -->
+<div class="filter-bar">
+    <div class="filter-group">
+        <label>📍 المنطقة</label>
+        <select>
+            <option>كل المملكة</option>
+            <option>الرياض</option>
+            <option>المنطقة الشرقية</option>
+            <option>جدة / مكة</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <label>💰 الميزانية</label>
+        <select>
+            <option>الكل</option>
+            <option>اقتصادي (منافس)</option>
+            <option>فخم (VIP)</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <label>🔍 ابحث بالاسم</label>
+        <input type="text" placeholder="مثلاً: فرقة نجد" style="width:100%; padding:10px; border-radius:10px; border:none; background:#252525; color:white;">
+    </div>
+</div>
+
+<!-- التصنيفات -->
+<div class="categories-nav">
+    <button class="cat-btn active">الكل</button>
+    <button class="cat-btn">قسم الضيافة</button>
+    <button class="cat-btn">قسم الفن</button>
+    <button class="cat-btn">قسم التجهيزات</button>
+</div>
+
+<div class="container">
+    
+    <!-- كرت مثال لتاجر (قسم الفن) -->
+    <div class="service-card">
+        <button class="save-btn">❤</button>
+        <div class="card-header" style="padding:15px; display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="font-size:18px;">فرقة الليالي الشعبية</h3>
+            <span class="price-tag">اقتصادي</span>
+        </div>
+
+        <!-- عرض فيديوهات وصور التاجر -->
+        <div class="media-scroller">
+            <div class="media-item" style="display:flex; align-items:center; justify-content:center; background:#000;">▶ فيديو</div>
+            <img src="https://via.placeholder.com/100" class="media-item" alt="صورة عمل">
+            <img src="https://via.placeholder.com/100" class="media-item" alt="صورة عمل">
+            <div class="media-item" style="display:flex; align-items:center; justify-content:center; background:#222; font-size:10px;">+ قائمة الأسعار</div>
+        </div>
+
+        <div style="padding: 0 15px 10px;">
+            <p style="font-size:13px; color:var(--text-gray);">متخصصون في العرضة والسامري بأحدث التجهيزات.</p>
+        </div>
+
+        <!-- أزرار التواصل المباشرة -->
+        <div class="contact-grid">
+            <a href="#" class="social-btn wa">واتساب</a>
+            <a href="#" class="social-btn inst">إنستغرام</a>
+            <a href="#" class="social-btn tk">تيك توك</a>
+            <a href="#" class="social-btn call">اتصال مباشر</a>
+        </div>
+
+        <!-- التقييمات -->
+        <div class="reviews-section">
+            <div>
+                <span class="star">★★★★★</span>
+                <span style="font-size:12px; margin-right:5px;">(4.9)</span>
+            </div>
+            <p class="review-text">"بيض الله وجيهكم، الفرقة كانت في قمة الحماس والتنظيم."</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- لوحة تحكم التاجر (مثال توضيحي) -->
+<div class="dashboard-preview">
+    <h2 style="text-align:center; color:var(--light-purple);">لوحة تحكم التاجر (القيمة مقابل الاشتراك)</h2>
+    <p style="text-align:center; font-size:14px;">هذا ما يراه التاجر عند دخوله لحسابه الخاص</p>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-num">1,240</span>
+            <p style="font-size:12px;">مشاهدات الإعلان</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num" style="color:#25d366;">85</span>
+            <p style="font-size:12px;">نقرات الاتصال/واتساب</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-num" style="color:var(--gold);">12</span>
+            <p style="font-size:12px;">تم الحفظ في المفضلة</p>
+        </div>
+    </div>
+
+    <div style="margin-top:30px; text-align:center;">
+        <button class="cat-btn" style="background:var(--main-purple); width:250px;">تعديل الملف / رفع أعمال جديدة</button>
+    </div>
+</div>
+
+<footer>
+    <p>تصميم وتطوير: ريم عيد الشمري © 2026</p>
+</footer>
+
+</body>
+</html>
